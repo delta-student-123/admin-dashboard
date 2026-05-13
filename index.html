@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Admindek</span>
+                </div>
+                <button class="close-btn" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <h2>Dashboard</h2>
+                  <p>Navigation</p>
+                    
+                    
+                
+            
+
+            <nav class="sidebar-nav">
+                
+                <ul>
+                    
+                    <li><a href="#"> Analytics</a></li>
+                    <li><a href="#"> CRM</a></li>
+                    <li><a href="#">eCommerce</a></li>
+                    <li><a href="#">Finance</a></li>
+                    <li><a href="#">Crypto</a></li>
+                    <li><a href="#">HR</a></li>
+                   <li><a href="#">Marketing</a></li>
+                
+                </ul>
+
+                <p class="nav-title">Application</p>
+                <ul>
+                    <li><a href="#"><i class="fa-regular fa-comment"></i> Chat</a></li>
+                    <li><a href="#"><i class="fa-solid fa-at"></i> Email</a></li>
+                    <li><a href="#"><i class="fa-regular fa-calendar"></i> Calender</a></li>
+                    <li><a href="#"><i class="fa-regular fa-file"></i>File Manager</a></li>
+                    <li><a href="#"><i class="fa-regular fa-clipboard"></i>Task Board</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuBtn" class="menu-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search for anything...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="icon-btn tooltip" data-tooltip="Messages">
+                        <i class="fa-regular fa-message"></i>
+                    </button>
+                    <button class="icon-btn tooltip notification" data-tooltip="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-wrapper">
+                <div class="welcome-banner">
+                    <div>
+                        <h1>Welcome back</h1>
+                        <p>Here's what's happening with your store today.</p>
+                    </div>
+                    <button class="btn-primary"><i class="fa-solid fa-plus"></i> Add Widget</button>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card4">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <div class="stat-details">
+                            <p>Total Revenue</p>
+                            <h3>$84,729.00</h3>
+                            <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +12.5%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card1">
+                        <div class="stat-icon blue" style="align-items: center !important;">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <p>Active Users</p>
+                            <h3>24,689</h3>
+                            <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +5.2%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card2">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <div class="stat-details">
+                            <p>Total Orders</p>
+                            <h3>1,847</h3>
+                            <span class="trend negative"><i class="fa-solid fa-arrow-trend-down"></i> -1.4%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card3">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="stat-details">
+                            <p>Conversion Rate</p>
+                            <h3>4.23%</h3>
+                            <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +0.8%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Area -->
+                <div class="charts-grid">
+                    <div class="chart-container main-chart">
+                        <div class="chart-header">
+                            <h3>Revenue Overview</h3>
+                            <select class="chart-select">
+                                <option>This Week</option>
+                                <option>This Month</option>
+                                <option>This Year</option>
+                            </select>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container side-chart">
+                        <div class="chart-header">
+                            <h3>Traffic Source</h3>
+                        </div>
+                        <div class="canvas-wrapper doughnut-wrapper">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tables Area -->
+              <div class="recent-transactions">
+                    <div class="table-header">
+                        <h3>Recent Transactions</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#TRX-8573</td>
+                                    <td>
+                                        <div class="td-user">
+                                            <img src="https://i.pravatar.cc/150?img=47" alt="User">
+                                            <span>Sarah Jenkins</span>
+                                        </div>
+                                    </td>
+                                    <td>Oct 24, 2023</td>
+                                    <td>$1,240.00</td>
+                                    <td><span class="badge success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX-8572</td>
+                                    <td>
+                                        <div class="td-user">
+                                            <img src="https://i.pravatar.cc/150?img=11" alt="User">
+                                            <span>David Miller</span>
+                                        </div>
+                                    </td>
+                                    <td>Oct 24, 2023</td>
+                                    <td>$345.50</td>
+                                    <td><span class="badge pending">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX-8571</td>
+                                    <td>
+                                        <div class="td-user">
+                                            <img src="https://i.pravatar.cc/150?img=33" alt="User">
+                                            <span>Amanda Rose</span>
+                                        </div>
+                                    </td>
+                                    <td>Oct 23, 2023</td>
+                                    <td>$89.99</td>
+                                    <td><span class="badge success">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#TRX-8570</td>
+                                    <td>
+                                        <div class="td-user">
+                                            <img src="https://i.pravatar.cc/150?img=59" alt="User">
+                                            <span>Mike Lawson</span>
+                                        </div>
+                                    </td>
+                                    <td>Oct 23, 2023</td>
+                                    <td>$2,100.00</td>
+                                    <td><span class="badge failed">Failed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
